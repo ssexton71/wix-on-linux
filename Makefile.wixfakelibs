@@ -2,7 +2,7 @@
 
 .SUFFIXES: .c .lo .la
 
-all: libwinterop.so.la
+all: libwinterop.so.la libmsi.so.la
 
 %.la:
 	libtool --mode=link gcc -o $@ $^ -rpath /usr/local/lib
@@ -11,6 +11,8 @@ all: libwinterop.so.la
 	libtool --mode=compile gcc -c $^
 
 libwinterop.so.la: fake-winterop.lo
+
+libmsi.so.la: fake-msi.lo
 
 clean:
 	rm -rf .libs
