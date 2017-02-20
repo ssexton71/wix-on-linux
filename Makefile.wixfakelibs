@@ -1,0 +1,17 @@
+# -*- makefile -*-
+
+.SUFFIXES: .c .lo .la
+
+all: libwinterop.so.la
+
+%.la:
+	libtool --mode=link gcc -o $@ $^ -rpath /usr/local/lib
+
+%.lo: %.c
+	libtool --mode=compile gcc -c $^
+
+libwinterop.so.la: fake-winterop.lo
+
+clean:
+	rm -rf .libs
+	rm -f *.o *.lo *.la
