@@ -9,32 +9,7 @@
 
 #include <fcntl.h>
 
-static char *ascii(const char16_t *wstr, bool translate_slashes)
-{
-    size_t len = 0;
-    for (const char16_t *wp = wstr; *wp; wp++)
-        len++;
-    char *ret = malloc(len + 1);
-    char *p = ret;
-    for (const char16_t *wp = wstr; *wp; wp++)
-        *p++ = (*wp == '\\' && translate_slashes ? '/' :
-                *wp < 0x80 ? *wp :
-                '?');
-    *p = '\0';
-    return ret;
-}
-
-static void c16cpy(char16_t *out, uint32_t *outsize, char *s)
-{
-    uint32_t retlen = 0;
-    while (retlen < *outsize) {
-        char16_t c = (out[retlen] = (unsigned char)*s++);
-        if (!c)
-            break;
-        retlen++;
-    }
-    *outsize = retlen;
-}
+#include "fake-lib.h"
 
 uint32_t MsiGetFileVersionW(const char16_t *filename,
                             char16_t *version, uint32_t *version_size,

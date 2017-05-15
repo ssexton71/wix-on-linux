@@ -10,9 +10,9 @@ all: libwinterop.so.la libmsi.so.la
 %.lo: %.c
 	libtool --mode=compile gcc -c $^
 
-libwinterop.so.la: fake-winterop.lo
+libwinterop.so.la: fake-winterop.lo fake-lib.lo
 
-libmsi.so.la: fake-msi.lo
+libmsi.so.la: fake-msi.lo fake-lib.lo
 
 clean:
 	rm -rf .libs
