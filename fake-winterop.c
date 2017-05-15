@@ -86,15 +86,17 @@ uint32_t CreateCabBegin(const char16_t *wzCab, const char16_t *wzCabDir,
                         uint32_t dwMaxThresh, int compression,
                         void **out_ctx)
 {
-    fprintf(stderr, "CreateCabBegin(\"%s\", \"%s\", ...)!\n",
+    fprintf(stderr, "CreateCabBegin(\"%s\", \"%s\", ...)\n",
             ascii(wzCab, true), ascii(wzCabDir, true));
+    *out_ctx = (void *)10;
     return 0;
 }
 
 uint32_t CreateCabAddFile(const char16_t *wzFile, const char16_t *wzToken,
                           void *pmfHash, void *ctx)
 {
-    fprintf(stderr, "CreateCabAddFile!\n");
+    fprintf(stderr, "CreateCabAddFile(%p,%s,%s)\n", ctx,
+            ascii(wzFile, true), ascii(wzToken, false));
     return 0;
 }
 
