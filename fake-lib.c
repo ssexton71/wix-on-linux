@@ -128,3 +128,15 @@ char *dupcat(const char *str, ...)
 
     return out;
 }
+
+unsigned le(const unsigned char *buf, size_t len, size_t off, size_t nbytes)
+{
+    unsigned toret = 0;
+    off += nbytes;
+    while (nbytes-- > 0) {
+        toret <<= 8;
+        if (--off < len)
+            toret |= buf[off];
+    }
+    return toret;
+}
