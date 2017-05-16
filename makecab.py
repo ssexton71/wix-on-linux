@@ -34,7 +34,11 @@ def packtime(h,m,s):
     return ((h << 11) | (m << 5) | (s >> 1))
 
 def checksum(data):
-    data += "\0" * (3 & -len(data)) # pad to multiple of 4 bytes
+    data_full_words = data[:len(data) & ~3]
+    data_last_word = data[len(data_full_words):]
+    data_last_word = "".join(reversed(data_last_word))
+    data_last_word += "\0" * (3 & -len(data)) # pad to multiple of 4 bytes
+    data = data_full_words + data_last_word
     toret = 0
     for offset in xrange(0, len(data), 4):
         toret ^= struct.unpack_from("<L", data, offset)[0]
