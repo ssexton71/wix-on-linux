@@ -6,6 +6,7 @@ void *smalloc(size_t size);
 void *srealloc(void *ptr, size_t size);
 char *dupcat(const char *str, ...);
 unsigned le(const unsigned char *buf, size_t len, size_t off, size_t nbytes);
+void MD5Simple(void const *p, unsigned len, uint32_t output[4]);
 
 #define snew(type) ((type *)smalloc(sizeof(type)))
 #define snewn(n,type) ((type *)smalloc((n)*sizeof(type)))
