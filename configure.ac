@@ -1,7 +1,7 @@
 # autoconf input for Wix Linux shim.
 
 AC_INIT([wix-linux-shim], [NOVERSION], [anakin@pobox.com])
-AC_CONFIG_SRCDIR([fake-lib.h])
+AC_CONFIG_SRCDIR([makecab.py])
 AC_CONFIG_MACRO_DIRS([m4])
 
 AM_INIT_AUTOMAKE(foreign)

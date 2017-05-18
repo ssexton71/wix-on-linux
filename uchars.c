@@ -1,21 +1,12 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdint.h>
-#include <stdbool.h>
-#include <stdarg.h>
-#include <string.h>
-#include <uchar.h>
-#include <err.h>
-
 #include "memory.h"
-#include "fake-lib.h"
+#include "uchars.h"
 
 char *ascii(const char16_t *wstr, bool translate_slashes)
 {
     size_t len = 0;
     for (const char16_t *wp = wstr; *wp; wp++)
         len++;
-    char *ret = malloc(len + 1);
+    char *ret = snewn(len + 1, char);
     char *p = ret;
     for (const char16_t *wp = wstr; *wp; wp++)
         *p++ = (*wp == '\\' && translate_slashes ? '/' :

@@ -14,7 +14,7 @@
 #include "memory.h"
 #include "dupstr.h"
 #include "subproc.h"
-#include "fake-lib.h"
+#include "uchars.h"
 
 uint32_t HashPublicKeyInfo(void *pCertContext,
                            void *rgbSubjectKeyIdentifier,

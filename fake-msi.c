@@ -17,7 +17,7 @@
 #include "memory.h"
 #include "dupstr.h"
 #include "subproc.h"
-#include "fake-lib.h"
+#include "uchars.h"
 
 typedef struct MsiTypePrefix {
     enum { MAIN, VIEW, RECORD } type;

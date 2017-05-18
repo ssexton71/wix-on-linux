@@ -20,7 +20,7 @@
 #include <err.h>
 
 #include "memory.h"
-#include "fake-lib.h"
+#include "uchars.h"
 
 /* ----------------------------------------------------------------------
  * Core MD5 algorithm: processes 16-word blocks into a message digest.
