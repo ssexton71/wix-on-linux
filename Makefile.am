@@ -4,8 +4,8 @@ ACLOCAL_AMFLAGS = -I m4
 
 lib_LTLIBRARIES = libwinterop.la libmsi.la libpreload.la
 
-libwinterop_la_SOURCES = fake-winterop.c makecab.c memory.c memory.h	\
-dupstr.c dupstr.h subproc.c subproc.h uchars.c uchars.h
+libwinterop_la_SOURCES = fake-winterop.c makecab.c readcab.c memory.c	\
+memory.h dupstr.c dupstr.h subproc.c subproc.h uchars.c uchars.h
 
 libmsi_la_SOURCES = makemsi.c md5.c memory.c memory.h version.c	\
 dupstr.c dupstr.h subproc.c subproc.h uchars.c uchars.h
