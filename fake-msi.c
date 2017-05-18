@@ -16,6 +16,7 @@
 
 #include "memory.h"
 #include "dupstr.h"
+#include "subproc.h"
 #include "fake-lib.h"
 
 typedef struct MsiTypePrefix {
