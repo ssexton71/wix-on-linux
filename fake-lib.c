@@ -11,6 +11,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "memory.h"
 #include "fake-lib.h"
 
 char *ascii(const char16_t *wstr, bool translate_slashes)
@@ -86,22 +87,6 @@ void c16cpy(char16_t *out, uint32_t *outsize, char *s)
         retlen++;
     }
     *outsize = retlen;
-}
-
-void *smalloc(size_t size)
-{
-    void *toret = malloc(size);
-    if (!toret)
-        errx(1, "out of memory");
-    return toret;
-}
-
-void *srealloc(void *ptr, size_t size)
-{
-    void *toret = realloc(ptr, size);
-    if (!toret)
-        errx(1, "out of memory");
-    return toret;
 }
 
 char *dupcat(const char *str, ...)

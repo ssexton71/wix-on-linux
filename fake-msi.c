@@ -14,6 +14,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include "memory.h"
 #include "fake-lib.h"
 
 uint32_t MsiGetFileVersionW(const char16_t *filename,
