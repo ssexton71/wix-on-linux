@@ -7,7 +7,7 @@ lib_LTLIBRARIES = libwinterop.so.la libmsi.so.la libpreload.la
 libwinterop_so_la_SOURCES = fake-winterop.c makecab.c memory.c		\
 memory.h dupstr.c dupstr.h subproc.c subproc.h uchars.c uchars.h
 
-libmsi_so_la_SOURCES = fake-msi.c md5.c memory.c memory.h version.c	\
+libmsi_so_la_SOURCES = makemsi.c md5.c memory.c memory.h version.c	\
 dupstr.c dupstr.h subproc.c subproc.h uchars.c uchars.h
 
 libpreload_la_SOURCES = preload.c
