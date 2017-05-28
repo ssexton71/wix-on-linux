@@ -16,7 +16,7 @@ char *ascii(const char16_t *wstr, bool translate_slashes)
     return ret;
 }
 
-void c16cpy(char16_t *out, uint32_t *outsize, char *s)
+void c16cpy(char16_t *out, uint32_t *outsize, const char *s)
 {
     uint32_t retlen = 0;
     while (retlen < *outsize) {

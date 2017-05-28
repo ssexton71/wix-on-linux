@@ -11,6 +11,7 @@
 
 #include "memory.h"
 #include "uchars.h"
+#include "api.h"
 
 uint32_t MsiGetFileVersionW(const char16_t *filename,
                             char16_t *version, uint32_t *version_size,
