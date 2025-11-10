@@ -162,6 +162,10 @@ uint32_t MsiDatabaseOpenViewW(MsiHandle handle, const char16_t *query,
             view->fp = fopen(dupcat(ctx->tempdir, "/", "Icon.idt", cNULL),
                              "a");
             view->targetdir = dupcat(ctx->tempdir, "/", "Icon", cNULL);
+        } else if (!strcmp(cquery, "SELECT `Directory`, `Directory_Parent`, `DefaultDir` FROM `Directory`")) {
+            view->fp = fopen(dupcat(ctx->tempdir, "/", "Directory.idt", cNULL),
+                             "a");
+            view->targetdir = dupcat(ctx->tempdir, "/", "Directory", cNULL);
         } else
             errx(1, "unrecognised query: %s", cquery);
         if (!view->fp)
